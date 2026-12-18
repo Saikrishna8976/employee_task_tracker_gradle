@@ -7,6 +7,9 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+/**
+ * Manages database connections and schema initialization.
+ */
 public class DatabaseManager {
 
     private static final String URL =
@@ -20,6 +23,12 @@ public class DatabaseManager {
         // Prevent instantiation
     }
 
+    /**
+     * Establishes a connection to the database.
+     *
+     * @return the database connection
+     * @throws SQLException if the connection fails
+     */
     public static Connection getConnection() throws SQLException {
 
         return DriverManager.getConnection(
@@ -29,6 +38,11 @@ public class DatabaseManager {
         );
     }
 
+    /**
+     * Initializes the database by creating the tasks table if absent.
+     *
+     * @throws IllegalStateException if database initialization fails
+     */
     public static void initializeDatabase() {
 
         String sql = """

@@ -14,9 +14,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Implements task CRUD operations using JDBC.
+ */
 public class JdbcTaskRepository implements TaskRepository {
 
-    // CREATE
+    /**
+     * Saves a new task to the database.
+     *
+     * @param task the task to save
+     * @return the saved task with its generated ID
+     * @throws IllegalStateException if saving fails
+     */
     @Override
     public Task save(Task task) {
 
@@ -71,7 +80,12 @@ public class JdbcTaskRepository implements TaskRepository {
         }
     }
 
-    // READ ALL
+    /**
+     * Retrieves all tasks ordered by task ID.
+     *
+     * @return the list of tasks
+     * @throws IllegalStateException if retrieval fails
+     */
     @Override
     public List<Task> findAll() {
 
@@ -102,7 +116,13 @@ public class JdbcTaskRepository implements TaskRepository {
         return tasks;
     }
 
-    // READ BY ID
+    /**
+     * Retrieves a task by its ID.
+     *
+     * @param taskId the task identifier
+     * @return an Optional containing the task, or empty if not found
+     * @throws IllegalStateException if retrieval fails
+     */
     @Override
     public Optional<Task> findById(int taskId) {
 
@@ -135,7 +155,13 @@ public class JdbcTaskRepository implements TaskRepository {
         return Optional.empty();
     }
 
-    // UPDATE
+    /**
+     * Updates the status of an existing task.
+     *
+     * @param task the task containing the updated status
+     * @return true if the task is updated, otherwise false
+     * @throws IllegalStateException if the update fails
+     */
     @Override
     public boolean update(Task task) {
 
@@ -164,7 +190,13 @@ public class JdbcTaskRepository implements TaskRepository {
         }
     }
 
-    // DELETE
+    /**
+     * Deletes a task by its ID.
+     *
+     * @param taskId the task identifier
+     * @return true if the task is deleted, otherwise false
+     * @throws IllegalStateException if deletion fails
+     */
     @Override
     public boolean deleteById(int taskId) {
 
@@ -191,7 +223,13 @@ public class JdbcTaskRepository implements TaskRepository {
         }
     }
 
-    // Convert database row into Task object
+    /**
+     * Maps the current result set row to a Task object.
+     *
+     * @param resultSet the database result set
+     * @return the mapped task
+     * @throws SQLException if reading the result set fails
+     */
     private Task mapResultSetToTask(ResultSet resultSet)
             throws SQLException {
 

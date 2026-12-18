@@ -10,6 +10,9 @@ import org.example.util.MessageUtil;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Entry point for the console-based task management application.
+ */
 public class Main {
 
     private static final int ADD_TASK = 1;
@@ -18,6 +21,11 @@ public class Main {
     private static final int DELETE_TASK = 4;
     private static final int EXIT = 5;
 
+    /**
+     * Initializes the database and starts the application.
+     *
+     * @param args command-line arguments
+     */
     public static void main(String[] args) {
 
         try {
@@ -37,6 +45,12 @@ public class Main {
         }
     }
 
+    /**
+     * Runs the application menu and processes user choices.
+     *
+     * @param scanner the input scanner
+     * @param taskService the task service
+     */
     private static void runApplication(
             Scanner scanner,
             TaskService taskService) {
@@ -120,6 +134,12 @@ public class Main {
         );
     }
 
+    /**
+     * Reads task details and creates a new task.
+     *
+     * @param scanner the input scanner
+     * @param taskService the task service
+     */
     private static void addTask(
             Scanner scanner,
             TaskService taskService) {
@@ -146,6 +166,11 @@ public class Main {
         );
     }
 
+    /**
+     * Retrieves and displays all tasks.
+     *
+     * @param taskService the task service
+     */
     private static void viewTasks(TaskService taskService) {
 
         List<Task> tasks = taskService.viewAllTasks();
@@ -197,6 +222,12 @@ public class Main {
         }
     }
 
+    /**
+     * Marks the selected task as completed.
+     *
+     * @param scanner the input scanner
+     * @param taskService the task service
+     */
     private static void completeTask(
             Scanner scanner,
             TaskService taskService) {
@@ -219,6 +250,12 @@ public class Main {
         }
     }
 
+    /**
+     * Deletes the selected task.
+     *
+     * @param scanner the input scanner
+     * @param taskService the task service
+     */
     private static void deleteTask(
             Scanner scanner,
             TaskService taskService) {
@@ -241,6 +278,13 @@ public class Main {
         }
     }
 
+    /**
+     * Reads and parses the task ID entered by the user.
+     *
+     * @param scanner the input scanner
+     * @return the entered task ID
+     * @throws NumberFormatException if the input is not a valid integer
+     */
     private static int readTaskId(Scanner scanner) {
 
         String input = readInput(
@@ -251,6 +295,14 @@ public class Main {
         return Integer.parseInt(input.trim());
     }
 
+    /**
+     * Displays a prompt and reads user input.
+     *
+     * @param scanner the input scanner
+     * @param prompt the message displayed to the user
+     * @return the entered input
+     * @throws IllegalStateException if input is unavailable
+     */
     private static String readInput(
             Scanner scanner,
             String prompt) {

@@ -15,10 +15,18 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests JDBC-based task repository operations.
+ */
 class JdbcTaskRepositoryTest {
 
     private TaskRepository repository;
 
+    /**
+     * Initializes the database and resets task data before each test.
+     *
+     * @throws SQLException if the database reset fails
+     */
     @BeforeEach
     void setUp() throws SQLException {
 
@@ -162,7 +170,6 @@ class JdbcTaskRepositoryTest {
         assertFalse(deleted);
     }
 
-
     @Test
     void shouldReturnFalseWhenUpdatingNonexistentTask() {
 
@@ -196,8 +203,9 @@ class JdbcTaskRepositoryTest {
         );
 
         assertEquals(1, firstTask.getTaskId());
+
         assertEquals(2, secondTask.getTaskId());
+
         assertEquals(3, thirdTask.getTaskId());
     }
-
 }
