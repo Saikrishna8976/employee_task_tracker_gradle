@@ -1,5 +1,8 @@
 package org.example.model;
 
+/**
+ * Represents a task with its identifier, title, description, and status.
+ */
 public class Task {
 
     private int taskId;
@@ -7,14 +10,26 @@ public class Task {
     private String description;
     private String status;
 
-    // Constructor for creating a new task
+    /**
+     * Creates a new task with the default status PENDING.
+     *
+     * @param title the task title
+     * @param description the task description
+     */
     public Task(String title, String description) {
         this.title = title;
         this.description = description;
         this.status = "PENDING";
     }
 
-    // Constructor for retrieving a task from database
+    /**
+     * Creates a task using existing database values.
+     *
+     * @param taskId the task identifier
+     * @param title the task title
+     * @param description the task description
+     * @param status the task status
+     */
     public Task(int taskId, String title,
                 String description, String status) {
         this.taskId = taskId;
@@ -39,6 +54,9 @@ public class Task {
         return status;
     }
 
+    /**
+     * Updates the task status to COMPLETED.
+     */
     public void markAsCompleted() {
         this.status = "COMPLETED";
     }

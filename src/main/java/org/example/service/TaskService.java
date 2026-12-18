@@ -8,10 +8,19 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+/**
+ * Handles task management operations and business validations.
+ */
 public class TaskService {
 
     private final TaskRepository repository;
 
+    /**
+     * Initializes the task service with the given repository.
+     *
+     * @param repository the task repository
+     * @throws NullPointerException if the repository is null
+     */
     public TaskService(TaskRepository repository) {
         this.repository = Objects.requireNonNull(
                 repository,
@@ -19,7 +28,14 @@ public class TaskService {
         );
     }
 
-    // CREATE
+    /**
+     * Validates and creates a new task.
+     *
+     * @param title the task title
+     * @param description the task description
+     * @return the saved task
+     * @throws IllegalArgumentException if the title or description is invalid
+     */
     public Task addTask(String title, String description) {
 
         if (title == null || title.trim().isEmpty()) {
@@ -48,12 +64,22 @@ public class TaskService {
         return repository.save(task);
     }
 
-    // READ ALL
+    /**
+     * Retrieves all tasks.
+     *
+     * @return the list of tasks
+     */
     public List<Task> viewAllTasks() {
         return repository.findAll();
     }
 
-    // READ BY ID
+    /**
+     * Retrieves a task by its ID.
+     *
+     * @param taskId the task identifier
+     * @return an Optional containing the task, or empty if not found
+     * @throws IllegalArgumentException if the task ID is invalid
+     */
     public Optional<Task> findTaskById(int taskId) {
 
         validateTaskId(taskId);
@@ -61,7 +87,14 @@ public class TaskService {
         return repository.findById(taskId);
     }
 
-    // UPDATE
+    /**
+     * Marks an existing task as completed.
+     *
+     * @param taskId the task identifier
+     * @return true if updated, otherwise false
+     * @throws IllegalArgumentException if the task ID is invalid
+     * @throws IllegalStateException if the task is already completed
+     */
     public boolean markTaskAsCompleted(int taskId) {
 
         validateTaskId(taskId);
@@ -85,7 +118,13 @@ public class TaskService {
         return repository.update(task);
     }
 
-    // DELETE
+    /**
+     * Deletes a task by its ID.
+     *
+     * @param taskId the task identifier
+     * @return true if deleted, otherwise false
+     * @throws IllegalArgumentException if the task ID is invalid
+     */
     public boolean deleteTask(int taskId) {
 
         validateTaskId(taskId);
@@ -93,7 +132,12 @@ public class TaskService {
         return repository.deleteById(taskId);
     }
 
-    // COMMON VALIDATION
+    /**
+     * Validates that the task ID is positive.
+     *
+     * @param taskId the task identifier
+     * @throws IllegalArgumentException if the task ID is zero or negative
+     */
     private void validateTaskId(int taskId) {
 
         if (taskId <= 0) {

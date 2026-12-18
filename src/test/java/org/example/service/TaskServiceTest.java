@@ -12,18 +12,23 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests task service operations and business validations.
+ */
 class TaskServiceTest {
 
     private TaskService taskService;
     private FakeTaskRepository repository;
 
+    /**
+     * Initializes the task service with a fake repository before each test.
+     */
     @BeforeEach
     void setUp() {
         repository = new FakeTaskRepository();
         taskService = new TaskService(repository);
     }
 
-    // TEST 1: Add valid task
     @Test
     void shouldAddTaskSuccessfully() {
 
@@ -38,7 +43,6 @@ class TaskServiceTest {
         assertEquals(1, taskService.viewAllTasks().size());
     }
 
-    // TEST 2: Reject empty title
     @Test
     void shouldRejectEmptyTaskTitle() {
 
@@ -55,7 +59,6 @@ class TaskServiceTest {
         assertTrue(taskService.viewAllTasks().isEmpty());
     }
 
-    // TEST 3: Complete existing task
     @Test
     void shouldMarkTaskAsCompleted() {
 
@@ -76,7 +79,6 @@ class TaskServiceTest {
         assertEquals("COMPLETED", updatedTask.getStatus());
     }
 
-    // TEST 4: Reject already completed task
     @Test
     void shouldRejectAlreadyCompletedTask() {
 
@@ -98,7 +100,6 @@ class TaskServiceTest {
         );
     }
 
-    // TEST 5: Complete nonexistent task
     @Test
     void shouldReturnFalseWhenCompletingNonexistentTask() {
 
@@ -107,7 +108,6 @@ class TaskServiceTest {
         assertFalse(completed);
     }
 
-    // TEST 6: Delete existing task
     @Test
     void shouldDeleteExistingTask() {
 
@@ -125,7 +125,6 @@ class TaskServiceTest {
         );
     }
 
-    // TEST 7: Delete nonexistent task
     @Test
     void shouldReturnFalseWhenDeletingNonexistentTask() {
 
@@ -134,7 +133,6 @@ class TaskServiceTest {
         assertFalse(deleted);
     }
 
-    // TEST 8: Reject invalid task IDs
     @Test
     void shouldRejectInvalidTaskId() {
 
@@ -159,7 +157,9 @@ class TaskServiceTest {
         );
     }
 
-    // Fake Repository for unit testing
+    /**
+     * In-memory repository used for unit testing without a database.
+     */
     private static class FakeTaskRepository implements TaskRepository {
 
         private final List<Task> tasks = new ArrayList<>();
